@@ -10,6 +10,22 @@
 
 create extension if not exists "pgcrypto";
 
+-- ----------------------------------------------------------------------------
+-- 1. admin_users (Authorized administrators only — NO public registration)
+-- Created before helper functions that query it.
+-- ----------------------------------------------------------------------------
+create table if not exists public.admin_users (
+  id uuid primary key default gen_random_uuid(),
+  email text not null unique,
+  name text not null default 'Kandukuri Bhargavi',
+  password_hash text, -- Unused in Supabase Auth mode; used in local SQLite mode
+  is_active boolean not null default true,
+  created_at timestamptz not null default timezone('utc', now()),
+  updated_at timestamptz not null default timezone('utc', now())
+);
+
+alter table public.admin_users enable row level security;
+
 -- Helper function to check if the current authenticated user is an admin
 create or replace function public.is_portfolio_admin()
 returns boolean
@@ -36,21 +52,6 @@ begin
   return new;
 end;
 $$;
-
--- ----------------------------------------------------------------------------
--- 1. admin_users (Authorized administrators only — NO public registration)
--- ----------------------------------------------------------------------------
-create table if not exists public.admin_users (
-  id uuid primary key default gen_random_uuid(),
-  email text not null unique,
-  name text not null default 'Kandukuri Bhargavi',
-  password_hash text, -- Unused in Supabase Auth mode; used in local SQLite mode
-  is_active boolean not null default true,
-  created_at timestamptz not null default timezone('utc', now()),
-  updated_at timestamptz not null default timezone('utc', now())
-);
-
-alter table public.admin_users enable row level security;
 
 drop policy if exists "Admins can view own admin record" on public.admin_users;
 create policy "Admins can view own admin record"
