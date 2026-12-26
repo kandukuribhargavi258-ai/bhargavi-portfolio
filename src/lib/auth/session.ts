@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { getStorageMode } from "@/lib/db/mode";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -140,14 +141,34 @@ export async function getAdminSession(): Promise<AdminSession | null> {
   if (mode === "supabase") {
     try {
       const supabase = await createSupabaseServerClient();
+      // Get verified user and explicit access token so admin_users RLS always sees auth.jwt()
       const {
         data: { user },
         error,
       } = await supabase.auth.getUser();
       if (error || !user || !user.email) return null;
 
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+
+      const adminCheckClient = session?.access_token
+        ? createClient(
+            process.env.NEXT_PUBLIC_SUPABASE_URL!,
+            process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+            {
+              auth: { persistSession: false, autoRefreshToken: false },
+              global: {
+                headers: {
+                  Authorization: `Bearer ${session.access_token}`,
+                },
+              },
+            }
+          )
+        : supabase;
+
       // Verify user exists in admin_users table and is active
-      const { data: adminRow, error: adminErr } = await supabase
+      const { data: adminRow, error: adminErr } = await adminCheckClient
         .from("admin_users")
         .select("id, email, name, is_active")
         .ilike("email", user.email)

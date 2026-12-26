@@ -1,3 +1,4 @@
+import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { isHttpsRequest } from "@/lib/api-utils";
@@ -27,11 +28,26 @@ export async function POST(request: NextRequest) {
     if (mode === "supabase") {
       const supabase = await createSupabaseServerClient();
       const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error || !data.user || !data.user.email) {
+      if (error || !data.user || !data.user.email || !data.session?.access_token) {
         return NextResponse.json({ error: "Invalid email or password." }, { status: 401 });
       }
 
-      const { data: adminRow, error: adminErr } = await supabase
+      // Query admin_users with the fresh access token explicitly attached so RLS
+      // evaluates auth.jwt() as the newly signed-in user rather than anon.
+      const authedCheckClient = createClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL!,
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+        {
+          auth: { persistSession: false, autoRefreshToken: false },
+          global: {
+            headers: {
+              Authorization: `Bearer ${data.session.access_token}`,
+            },
+          },
+        }
+      );
+
+      const { data: adminRow, error: adminErr } = await authedCheckClient
         .from("admin_users")
         .select("id, email, name, is_active")
         .ilike("email", data.user.email)
@@ -39,6 +55,9 @@ export async function POST(request: NextRequest) {
         .maybeSingle();
 
       if (adminErr || !adminRow) {
+        if (adminErr) {
+          console.error("Admin check error:", adminErr.message);
+        }
         await supabase.auth.signOut();
         return NextResponse.json(
           { error: "This account is not authorized to access the admin dashboard." },
