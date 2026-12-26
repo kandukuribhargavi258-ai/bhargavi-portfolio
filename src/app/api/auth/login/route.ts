@@ -56,11 +56,14 @@ export async function POST(request: NextRequest) {
 
       if (adminErr || !adminRow) {
         if (adminErr) {
-          console.error("Admin check error:", adminErr.message);
+          console.error("Admin check error:", adminErr.code, adminErr.message);
         }
         await supabase.auth.signOut();
+        const reason = adminErr
+          ? `Database check failed (${adminErr.code || "err"}: ${adminErr.message}).`
+          : `No active row in public.admin_users matched "${data.user.email}".`;
         return NextResponse.json(
-          { error: "This account is not authorized to access the admin dashboard." },
+          { error: `This account is not authorized to access the admin dashboard. ${reason}` },
           { status: 403 }
         );
       }
