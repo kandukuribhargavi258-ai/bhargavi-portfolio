@@ -1,0 +1,16 @@
+import { NextResponse } from "next/server";
+import { handleApiError } from "@/lib/api-utils";
+import { requireAdminSession } from "@/lib/auth/session";
+import { getRepo } from "@/lib/db";
+
+export const dynamic = "force-dynamic";
+
+export async function GET() {
+  try {
+    await requireAdminSession();
+    const items = await getRepo().listMessages();
+    return NextResponse.json(items);
+  } catch (err) {
+    return handleApiError(err);
+  }
+}

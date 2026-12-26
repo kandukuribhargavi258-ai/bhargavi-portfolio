@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="none" role="img" aria-label="Kandukuri Bhargavi Editorial Monogram">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="640" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="48%" stop-color="#F6F1FF"/>
+      <stop offset="100%" stop-color="#F9E8F0"/>
+    </linearGradient>
+    <linearGradient id="archGrad" x1="320" y1="90" x2="320" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EAE0FF"/>
+      <stop offset="55%" stop-color="#F5DCE7"/>
+      <stop offset="100%" stop-color="#FFFDF8"/>
+    </linearGradient>
+    <linearGradient id="accentOrb" x1="160" y1="120" x2="480" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9A7BC1" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#F5DCE7" stop-opacity="0.45"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#F1ECFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="crestGrad" x1="210" y1="190" x2="430" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8061A8"/>
+      <stop offset="100%" stop-color="#9A7BC1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="640" height="640" fill="url(#bgGrad)"/>
+  <circle cx="320" cy="270" r="245" fill="url(#halo)"/>
+
+  <!-- Ambient soft orbs -->
+  <circle cx="135" cy="145" r="88" fill="#F1ECFF" opacity="0.72"/>
+  <circle cx="515" cy="495" r="102" fill="#F5DCE7" opacity="0.68"/>
+  <circle cx="520" cy="155" r="46" fill="url(#accentOrb)"/>
+
+  <!-- Concentric editorial rings -->
+  <circle cx="320" cy="300" r="228" stroke="#9A7BC1" stroke-opacity="0.18" stroke-width="1"/>
+  <circle cx="320" cy="300" r="204" stroke="#8061A8" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="4 6"/>
+
+  <!-- Central Arch Frame -->
+  <path d="M168 560V284C168 199.95 236.05 132 320 132C403.95 132 472 199.95 472 284V560H168Z" fill="url(#archGrad)" stroke="#9A7BC1" stroke-opacity="0.32" stroke-width="1.5"/>
+  <path d="M188 548V288C188 214.55 247.1 155 320 155C392.9 155 452 214.55 452 288V548" stroke="#FFFDF8" stroke-opacity="0.9" stroke-width="1.5"/>
+
+  <!-- Subtle botanical line art left -->
+  <g stroke="#35243D" stroke-opacity="0.28" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M124 470C146 420 152 365 140 310"/>
+    <path d="M142 422C122 410 108 395 104 378"/>
+    <path d="M146 382C168 370 180 356 184 342"/>
+    <path d="M142 346C124 334 114 320 112 306"/>
+    <ellipse cx="101" cy="374" rx="14" ry="7" transform="rotate(-30 101 374)" fill="#F5DCE7" fill-opacity="0.6" stroke="#8061A8" stroke-opacity="0.35"/>
+    <ellipse cx="187" cy="338" rx="13" ry="6.5" transform="rotate(28 187 338)" fill="#F1ECFF" fill-opacity="0.85" stroke="#8061A8" stroke-opacity="0.35"/>
+    <ellipse cx="111" cy="301" rx="11" ry="5.5" transform="rotate(-40 111 301)" fill="#FFFDF8" stroke="#8061A8" stroke-opacity="0.35"/>
+  </g>
+
+  <!-- Subtle botanical line art right -->
+  <g stroke="#35243D" stroke-opacity="0.26" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M518 440C498 388 494 332 508 278"/>
+    <path d="M500 390C522 378 534 362 538 346"/>
+    <path d="M498 344C476 334 464 320 460 306"/>
+    <ellipse cx="541" cy="342" rx="14" ry="7" transform="rotate(32 541 342)" fill="#F1ECFF" fill-opacity="0.85" stroke="#8061A8" stroke-opacity="0.35"/>
+    <ellipse cx="458" cy="302" rx="12" ry="6" transform="rotate(-28 458 302)" fill="#F5DCE7" fill-opacity="0.7" stroke="#8061A8" stroke-opacity="0.35"/>
+  </g>
+
+  <!-- Fine code & sparkle accents -->
+  <g fill="#8061A8" opacity="0.58">
+    <path d="M320 180L323.5 190.5L334 194L323.5 197.5L320 208L316.5 197.5L306 194L316.5 190.5L320 180Z"/>
+    <path d="M424 226L426 232L432 234L426 236L424 242L422 236L416 234L422 232L424 226Z" opacity="0.7"/>
+    <path d="M214 236L216 241L221 243L216 245L214 250L212 245L207 243L212 241L214 236Z" opacity="0.65"/>
+  </g>
+
+  <!-- Delicate monogram medallion -->
+  <circle cx="320" cy="316" r="96" fill="#FFFDF8" fill-opacity="0.92" stroke="url(#crestGrad)" stroke-width="1.6"/>
+  <circle cx="320" cy="316" r="84" stroke="#9A7BC1" stroke-opacity="0.32" stroke-width="1"/>
+
+  <text x="320" y="336" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="68" font-style="italic" letter-spacing="2" fill="#35243D">KB</text>
+
+  <!-- Minimalist geometric base / laptop motif -->
+  <g stroke="#35243D" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="260" y="454" width="120" height="72" rx="9" fill="#FFFDF8" fill-opacity="0.88"/>
+    <line x1="278" y1="478" x2="328" y2="478" stroke="#9A7BC1" stroke-opacity="0.65"/>
+    <line x1="278" y1="492" x2="360" y2="492" stroke="#8061A8" stroke-opacity="0.45"/>
+    <line x1="278" y1="506" x2="342" y2="506" stroke="#F5DCE7" stroke-width="3" stroke-opacity="0.95"/>
+    <path d="M236 534H404L394 544H246L236 534Z" fill="#EAE0FF" fill-opacity="0.9" stroke="#35243D" stroke-opacity="0.38"/>
+  </g>
+
+  <!-- Corner stars -->
+  <circle cx="220" cy="402" r="3" fill="#9A7BC1" opacity="0.45"/>
+  <circle cx="422" cy="396" r="2.5" fill="#8061A8" opacity="0.4"/>
+  <circle cx="320" cy="432" r="2.2" fill="#8061A8" opacity="0.35"/>
+</svg>
