@@ -446,6 +446,40 @@ create policy "Admins can delete portfolio documents"
   using (bucket_id = 'portfolio-documents' and public.is_portfolio_admin());
 
 -- ----------------------------------------------------------------------------
+-- Explicit SQL Grants (required on newer Supabase projects with sb_publishable keys)
+-- RLS policies above still strictly enforce public read-only & admin-only writes.
+-- ----------------------------------------------------------------------------
+grant usage on schema public to anon, authenticated;
+
+grant execute on function public.is_portfolio_admin() to anon, authenticated;
+
+grant select on table
+  public.profile,
+  public.education,
+  public.skills,
+  public.projects,
+  public.achievements,
+  public.certifications,
+  public.resume
+to anon, authenticated;
+
+grant insert on table public.contact_messages to anon, authenticated;
+
+grant select, insert, update, delete on table
+  public.admin_users,
+  public.profile,
+  public.education,
+  public.skills,
+  public.projects,
+  public.achievements,
+  public.certifications,
+  public.resume,
+  public.contact_messages
+to authenticated;
+
+notify pgrst, 'reload schema';
+
+-- ----------------------------------------------------------------------------
 -- Seed Data: Verified Identity & Education ONLY (Idempotent)
 -- ----------------------------------------------------------------------------
 insert into public.profile (
